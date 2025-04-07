@@ -1,6 +1,6 @@
 ## Managing Configuration Files
 
-After installing the platform components, a hidden folder named .`seqam_fh_dortmund_project_emulate` is created in the user's home directory `/home/<user_name>`. This folder contains important configuration files, including environment variables, that can be modified to suit your specific setup. This configuration is taken to build the images you distribute afterward among the central, distributed, and network components.
+After installing the SeQaM components, a hidden folder named .`seqam_fh_dortmund_project_emulate` is created in the user's home directory `/home/<user_name>`. This folder contains important configuration files, including environment variables, that can be modified to suit your specific setup. This configuration is taken to build the images you distribute afterward among the central, distributed, and network components.
 
 ### Accessing the Configuration Folder
 
@@ -10,7 +10,7 @@ After you have successfully installed it, navigate to the hidden configuration f
 cd ~/.seqam_fh_dortmund_project_emulate
 ```
 
-Here, you'll find various configuration files, such as environment variables and JSON configurations which control various aspects of the platform.
+Here, you'll find various configuration files, such as environment variables and JSON configurations, which control various aspects of SeQaM.
 
 ### Updating Configuration
 
@@ -21,7 +21,7 @@ nano env
 ```
 
 Make the necessary changes in the file. Save the file and exit the editor.
-Once you have updated the configuration files, you need to build the platform components to apply the changes. For the first time you run the platform, the images will be built based on the configuration you have set. If you change them after, you can rather rebuild and replace the images or manually update the specific parts in the central, distributed, and network components.
+Once you have updated the configuration files, you need to build SeQaM components to apply the changes. For the first time you run the manager, the images will be built based on the configuration you have set. If you change them after, you can rather rebuild and replace the images or manually update the specific parts in the central, distributed, and network components.
 
 
 # Types of Configuration files
@@ -221,18 +221,18 @@ The Module Configuration file must have the following format:
 }
 ```
 
-The core components of the platform can be customized by modifying the `ModuleConfig.json` file. IP addresses and ports can be configured in this file when using the agent deployment method (you directly run each component from a terminal, with the prior installation of all its dependencies [not recommended]) or by modifying the .env file when using the containerized version.
+The core components of SeQaM can be customized by modifying the `ModuleConfig.json` file. IP addresses and ports can be configured in this file when using the agent deployment method (you directly run each component from a terminal, with the prior installation of all its dependencies [not recommended]) or by modifying the .env file when using the containerized version.
 
 Each module is represented as a JSON with the following parameters:
 
 * **name:** It is the name of the module. This is a hardcoded parameter, therefore, it is not worth changing it, as other modules use this name to generate the endpoint to which send their request from this file
 * **description:** A small and simple description of each module
 * **port:** The port the module listens to when it is deployed. This can be configured according to your needs. It is obtained from the environment variables. The system will automatically retrieve the port from here, so there is no problem if you prefer to change it.
-* **host:** In case you prefer to distribute the platform core components across different physical devices, you can add their IP address here, so all the other modules can communicate with it when required. If all are in the same host, then configure it as `127.0.0.1`.
+* **host:** In case you prefer to distribute the SeQaM central components across different physical devices, you can add their IP address here, so all the other modules can communicate with it when required. If all are in the same host, then configure it as `127.0.0.1`.
 
 >⚠️  ***Warning:** Do not use `localhost` as DNS resolution takes unnecessary time. When configuring the .env file, the host IPs and ports are obtained from the Environment Variables.*
 
-* **paths:** The path is characterized by an action and an endpoint. Actions are hardcoded elements that are used by the other components of the platform to make a call to a certain action within the component. These values should not be changed, but you are free to add new ones if you need them. The endpoint can be configured according to your criteria, as the components read this value before making the REST request. However, if not required, just leave them as they are set.
+* **paths:** The path is characterized by an action and an endpoint. Actions are hardcoded elements that are used by the other components of the manager to make a call to a certain action within the component. These values should not be changed, but you are free to add new ones if you need them. The endpoint can be configured according to your criteria, as the components read this value before making the REST request. However, if not required, just leave them as they are set.
 
 #### Example ModuleConfig.json file
 
@@ -421,7 +421,7 @@ For a detailed explanation of how to configure the ScenarioConfig.json file for 
 
 ## 4. .env
 
-The following table explains the environment variables used in the platform configuration:
+The following table explains the environment variables used in the SeQaM configuration:
 
 | **Variable**                          | **Description**                         | **Default Value**              |
 |---------------------------------------|----------------------------------------|------------------------|
