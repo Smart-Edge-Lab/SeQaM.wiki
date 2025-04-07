@@ -162,7 +162,7 @@ load_min:load-min load_max:load-max load_step:load-step time_step:time-step
 | `load_step:`      | Integer (defaults to 1) representing the step value added in `inc` mode or subtracted in `dec` mode per iteration.|
 | `time_step:`      | Integer (defaults to 1) representing the duration of each iteration. Uses the same time unit as the `time` argument|
 
-> ⚠️ ***Warning:**
+> ⚠️ **Warning:**
 > * *Memory load, also will generate CPU load, due to the manner computers work.*
 > * *load argument in Memory load is in MB and not percentage*
 >
@@ -194,7 +194,7 @@ start_module module:module_name
 start_module module:experiment_dispatcher
 ```
 
-> ⚠️ ***Warning:** Only the `experiment_dispatcher` module is supported for now. The `experiment_dispatcher` module triggers the execution of experiments defined in the `ExperimentConfig.json` file.*
+> ⚠️ **Warning:** Only the `experiment_dispatcher` module is supported for now. The `experiment_dispatcher` module triggers the execution of experiments defined in the `ExperimentConfig.json` file.*
 
 #### 4. Stop module
 
