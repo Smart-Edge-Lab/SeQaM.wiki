@@ -51,7 +51,10 @@ Experiments consist of a set of commands triggered at a certain point in time.
 > }
 > ```
 >
-> ![dos_and_donts](imgs/events3.png)
+>![events3](https://github.com/user-attachments/assets/1ef2cc2f-12cc-4975-8a22-b80e22125750)
+
+
+
 
 ### Creating an experiment file
 
@@ -125,7 +128,10 @@ Example:
 }
 ```
 
-![Sequential execution](imgs/events2.png)
+
+
+![events2](https://github.com/user-attachments/assets/9798fb7a-6bdd-417a-b582-2df4b0e73fda)
+
 
 Here,
 
@@ -154,7 +160,8 @@ Example:
 }
 ```
 
-![Concurrent execution](imgs/events.png)
+![events](https://github.com/user-attachments/assets/7e9871f4-bf68-4b3b-a15f-8aa8bc8573ab)
+
 
 Here,
 
