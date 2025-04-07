@@ -1,8 +1,8 @@
-The SeQaM Platform offers multiple methods for users to interact with its functionalities. These methods enable the execution of commands and the management of experiments.
+SeQaM offers multiple methods for users to interact with its functionalities. These methods enable the execution of commands and the management of experiments.
 
 ## 1. Console Interaction
 
-The primary method of interacting with SeQaM is through the web console, accessible via the web interface. Users can connect to the platform by accessing the console on port `:8000` where the central components are deployed.
+The primary method of interacting with SeQaM is through the web console, accessible via the web interface. Users can connect to SeQaM by accessing the console on port `:8000` where the central components are deployed.
 
 ## 2. Experiment Configuration
 
@@ -16,7 +16,7 @@ For more detailed information on configuring experiments, please read more on Co
 
 ## 3. Events on Demand at Runtime
 
-Additionally, users can utilize the on-demand events feature for interacting with the platform. If you need to create SeQaM events based on some custom events your algorithm generates (e.g., triggering a CPU load when an application has just migrated to a new server), you will need to send an on-demand POST request to the command translator module with the command you would like to execute.
+Additionally, users can utilize the on-demand events feature for interacting with SeQaM. If you need to create SeQaM events based on some custom events your algorithm generates (e.g., triggering a CPU load when an application has just migrated to a new server), you will need to send an on-demand POST request to the command translator module with the command you would like to execute.
 
 ```bash
 curl -X POST http://Central_IP_Address:8001/translate \
