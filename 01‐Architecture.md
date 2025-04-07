@@ -1,15 +1,17 @@
-The platform implements 3 different types of components that are to be integrated with the edge computing scenario.
+SeQaM implements 3 different types of components that are to be integrated with the edge computing scenario.
 
-![Emulate Edge Diagnostics Platform Architecture](imgs/architecture_3.png)
+
+![architecture_3](https://github.com/user-attachments/assets/f57d3d1b-c7c0-453c-acaa-765e6d7eab6f)
+
 
 * [**Central**](#1-central-components): These are the components that represent the core of SeQaM, implementing all its functionalities.
 * [**Distributed**](#2-distributed-components): These are the components that must be allocated together with the user equipment devices and servers that allocate the edge application (client and server segments). These components communicate with the central components to send data collected or execute events (e.g. trigger a cpu-load event in the distributed component)
 * [**Network**](#3-network-components): These components are used to collect data and generate events in the network devices. 
 
 
-> 📝 **Note:**  The Service Planner and the Edge & Network Infrastructure Manager are components that do not belong to SeQaM, but interact with it. Both should be part of edge computing scenarios.
+> 📝 **Note:**  The Service Planner and the Edge & Network Infrastructure Manager are components that do not belong to SeQaM but interact with it. Both should be part of edge computing scenarios.
 
-> * **Service Planner:** The platform abstracts this component, as each edge application may have distinct criteria for ensuring service quality. For example, key service quality metrics can be reducing the overall processing time (E2E latency), or the time measured from the occurrence of a service quality degradation event (e.g., overloaded server, congested network) until the initiation of corrective action (e.g. task offloading, service migration), or even reducing energy consumption. This component can retrieve data from SeQaM using the API, and the user is free to create its own logic for service planning.
+> * **Service Planner:** SeQaM abstracts this component, as each edge application may have distinct criteria for ensuring service quality. For example, key service quality metrics can be reducing the overall processing time (E2E latency), or the time measured from the occurrence of a service quality degradation event (e.g., overloaded server, congested network) until the initiation of corrective action (e.g. task offloading, service migration), or even reducing energy consumption. This component can retrieve data from SeQaM using the API, and the user is free to create its own logic for service planning.
 
 > * **Edge & Network Infrastructure Manager:** There is a requirement for a master who oversees resource allocation and orchestration, workload distribution, network awareness, and matchmaking. In the architecture, the Edge and Network Infrastructure Manager is an abstract representation of an entity that manages the edge infrastructure within the network of a particular provider. This component can retrieve data from SeQaM using the API and implement some logic or receive actions determined by the Service Planner that need to be implemented at the network or infrastructure level (e.g. assign more network bandwidth, increase the computing resources assigned to an application in the edge server, etc.). 
 
@@ -21,7 +23,7 @@ The platform implements 3 different types of components that are to be integrate
 
 # 1. Central Components
 
-The central components represent the core of the SeQaM platform and are to be deployed isolated from the distributed and network components.
+The central components represent the core of SeQaM and are to be deployed isolated from the distributed and network components.
 
 ## Architecture
 
@@ -97,9 +99,9 @@ For instructions on installing and setting up the necessary components, refer to
 
 # 3. Network Components
 
-The Network Components are used to collect data from network devices and simulate network conditions and traffic using the platform. As for now, the latest is supported using `iperf3` to generate network traffic, working in conjunction with the Event Orchestrator from the SeQaM component to handle network-related events. 
+The Network Components are used to collect data from network devices and simulate network conditions and traffic using SeQaM. As for now, the latest is supported using `iperf3` to generate network traffic, working in conjunction with the Event Orchestrator from the SeQaM component to handle network-related events. 
 
-These components are mainly intended to be used in emulated and laboratory environments. In real-world setups, the real network conditions are already there. For emulating a network topology, we use [containerlab](https://containerlab.dev/), but any other tool could be adapted. [Here](url), you can find a detailed explanation of how to set up containerlab to work with SeQaM. However, you can still implement your network with routers, and devices and use SeQaM there.
+These components are mainly intended to be used in emulated and laboratory environments. In real-world setups, the real network conditions are already there. For emulating a network topology, we use [containerlab](https://containerlab.dev/), but any other tool could be adapted. [Here](url), you can find a detailed explanation of how to set up ContainerLab to work with SeQaM. However, you can still implement your network with routers and devices and use SeQaM there.
 
 ## Architecture
 
@@ -108,7 +110,7 @@ These components are mainly intended to be used in emulated and laboratory envir
 
 
 
-The **load client** generates network traffic by transmitting data over TCP to stress the connection between distributed nodes. The **load server** receives this traffic, measuring network performance in real-time. This setup effectively simulates network conditions such as congestion and bandwidth constraints, allowing the platform to evaluate the performance under real-world network loads.
+The **load client** generates network traffic by transmitting data over TCP to stress the connection between distributed nodes. The **load server** receives this traffic, measuring network performance in real-time. This setup effectively simulates network conditions such as congestion and bandwidth constraints, allowing SeQaM to evaluate the performance under real-world network loads.
 
 ### 1. Network Event Manager
 
