@@ -4,7 +4,7 @@
 
 Welcome to the SeQaM wiki!
 
-The Service Quality Management(SeQaM) platform is a tool developed to facilitate end-to-end service quality management for edge computing. The platform leverages telemetry for data collection from user equipment devices (UE), edge servers, and network components. This allows the correlation of multi-source information to identify and address the root causes of service quality degradation in edge computing. Furthermore, it allows the implementation of feedback mechanisms that enhance overall service quality in edge computing.
+The Service Quality Manager (SeQaM) is a tool developed to facilitate end-to-end service quality management for edge computing. The manager leverages telemetry for data collection from user equipment devices (UE), edge servers, and network components. This allows the correlation of multi-source information to identify and address the root causes of service quality degradation in edge computing. Furthermore, it allows the implementation of feedback mechanisms that enhance overall service quality in edge computing.
 
 
 SeQaM can be used for:
@@ -14,7 +14,7 @@ SeQaM can be used for:
 - analytics for data-driven decision-making that ensures end-to-end service quality
 - data generation for model training. 
 
-Moreover, the platform is designed for seamless deployment in emulated, laboratory, and real-world environments, covering an edge application’s entire life cycle, from development to testing and runtime.
+Moreover, the manager is designed for seamless deployment in emulated, laboratory, and real-world environments, covering an edge application’s entire life cycle, from development to testing and runtime.
 
 
 
@@ -38,11 +38,11 @@ SeQaM introduces a solution for researchers, developers, and infrastructure prov
 
 ## Current Status
 
-The platform consists of integrating a set of tools and interfaces that allow interaction with them. The source code is entirely developed in Python3 and is also containerized for easy integration and deployment.
+The manager consists of integrating a set of tools and interfaces that allow interaction with them. The source code is entirely developed in Python3 and is also containerized for easy integration and deployment.
 
 The data collection is done using [OpenTelemetry](https://opentelemetry.io/). Therefore, any framework and language supported by OpenTelemetry is also supported by SeQaM. Thus, your edge application can be written in Java, Python, Node.js, Go, PHP,.NET, Ruby, Elixir, and Rust.
 
-This version is the first release of SeQaM. There are some things still missing and room for improvement. Therefore, your contribution to the platform is highly appreciated.
+This version is the first release of SeQaM. There are some things still missing and room for improvement. Therefore, your contribution to SeQaM is highly appreciated.
 
 
 ## Contribution
