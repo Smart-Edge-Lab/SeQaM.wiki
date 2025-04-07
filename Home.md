@@ -17,7 +17,8 @@ SeQaM can be used for:
 Moreover, the platform is designed for seamless deployment in emulated, laboratory, and real-world environments, covering an edge application’s entire life cycle, from development to testing and runtime.
 
 
-![SeQaM-Deployment](imgs/Deployment_scenarios.png)
+
+![Deployment_scenarios](https://github.com/user-attachments/assets/aaf0ae74-7f92-4ade-bf86-809722ded3b1)
 
 
 ## Motivation/Problem
@@ -28,8 +29,9 @@ Edge computing enables deploying compute and storage resources at the network's 
 End-to-end service quality refers to the overall service quality of an edge application, encompassing the entire journey from the user device through the network to the edge server and back. To address the challenges that edge computing poses to guarantee end-to-end service quality, edge applications should implement adaptability techniques. These techniques enable applications to adjust their behavior in response to fluctuating conditions. Similarly, the edge infrastructure can be dynamically reallocated by shifting workloads between different edge servers based on current resource availability, network conditions, and application demands. In self-adaptive systems, this is typically achieved through a MAPE control loop (Monitor, Analyze, Plan, Execute), which allows to continuously optimize performance by monitoring changes, analyzing data, planning necessary adjustments, and executing modifications.
 
 
-![SeQaM-Motivation](imgs/SeQaM-Motivation.png)
 
+
+![SeQaM-Motivation](https://github.com/user-attachments/assets/b5850c0f-73f1-4149-bdae-131a1e861bcd)
 
 
 SeQaM introduces a solution for researchers, developers, and infrastructure providers to develop, implement, and test solutions that enhance end-to-end service quality in edge applications such as augmented reality, connected and autonomous vehicles, UAVs, etc. We are happy to hear about your use case and plan together a service quality management solution. 
