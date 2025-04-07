@@ -10,7 +10,7 @@ docker compose -f docker/clickhouse-setup/docker-compose.yaml down -v
 
 ## 2. Destroying the Core Components
 
-Ensure you are in the platform folder that contains the folders you have copied after building.
+Ensure you are in the SeQaM folder that contains the folders you have copied after building.
 
 Run the Destroy Script 
 ```bash 
@@ -37,9 +37,9 @@ Delete Configuration Folder
 sudo rm -rf ~/.seqam_fh_dortmund_project_emulate
 ```
 
-Remove Platform Folder
+Remove SeQaM Folder
 ```bash
-sudo rm -rf /path/to/<<platform_folder>>
+sudo rm -rf /path/to/<<SeQaM_folder>>
 ```
 
 # Uninstalling the Distributed & Network Components
