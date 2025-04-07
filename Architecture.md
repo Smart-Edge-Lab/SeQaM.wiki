@@ -25,7 +25,7 @@ The central components represent the core of the SeQaM platform and are to be de
 
 ## Architecture
 
-![Central Componet Architecture](imgs/central.png)
+![central](https://github.com/user-attachments/assets/2c95180e-0b31-4bd8-be48-d5dcf452227f)
 
 ### 1. Central Collector
 
@@ -51,7 +51,7 @@ More details on how to create experiments are described [here](v1.0/Configuratio
 
 ### 6. API
 
-This component provides integration capabilities with SeQaM, allowing for programmatic interactions through well-defined endpoints to access the raw collected data and statistics. This information allows for the implementation of Service Planners that generate actuating mechanisms to ensure service quality. The API is detailed in the [API Specification](https://git.inf.fh-dortmund.de/01/smart-edge-lab/emulate-edge-diagnostics-platform/-/blob/seqam_spec/seqam-specification.md?ref_type=heads&plain=0#8-api).
+This component provides integration capabilities with SeQaM, allowing for programmatic interactions through well-defined endpoints to access the raw collected data and statistics. This information allows for the implementation of Service Planners that generate actuating mechanisms to ensure service quality. 
 
 ## Installation Guide of Central Components
 
@@ -70,7 +70,9 @@ If you don't care about these metrics, you can simplify the SeQaM architecture b
 
 ## Architecture
 
-![Achitecture of distributed componets](imgs/distributed.png)
+
+![distributed](https://github.com/user-attachments/assets/8dd634e0-caa6-4e77-a2cb-8e50c958d9b3)
+
 
 ### 1. Distributed Collector
 
@@ -101,7 +103,10 @@ These components are mainly intended to be used in emulated and laboratory envir
 
 ## Architecture
 
-![Arctitecture of Network Componets](imgs/network.png)
+
+![network](https://github.com/user-attachments/assets/00703986-483d-4397-84dd-37c498ee1250)
+
+
 
 The **load client** generates network traffic by transmitting data over TCP to stress the connection between distributed nodes. The **load server** receives this traffic, measuring network performance in real-time. This setup effectively simulates network conditions such as congestion and bandwidth constraints, allowing the platform to evaluate the performance under real-world network loads.
 
