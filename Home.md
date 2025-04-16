@@ -8,11 +8,11 @@ The Service Quality Manager (SeQaM) is a tool developed to facilitate end-to-end
 
 
 SeQaM can be used for:
-- data collection for end-to-end visibility and analysis for pinpointing the root causes of service quality degradation
-- the creation of controlled experimental scenarios for performance evaluation
-- edge application testing and benchmarking
-- analytics for data-driven decision-making that ensures end-to-end service quality
-- data generation for model training. 
+- Data collection for end-to-end visibility and analysis for pinpointing the root causes of service quality degradation
+- The creation of controlled experimental scenarios for performance evaluation
+- Edge application testing and benchmarking
+- Analytics for data-driven decision-making that ensures end-to-end service quality
+- Data generation for model training. 
 
 Moreover, the manager is designed for seamless deployment in emulated, laboratory, and real-world environments, covering an edge application’s entire life cycle, from development to testing and runtime.
 
@@ -26,7 +26,7 @@ Moreover, the manager is designed for seamless deployment in emulated, laborator
 
 Edge computing enables deploying compute and storage resources at the network's edge, closer to data sources. This reduces latency and bandwidth by sending data to a nearby edge server instead of a far-away data center. However, the distributed and heterogeneous nature of edge computing makes it difficult to ensure consistent and reliable service quality. 
 
-End-to-end service quality refers to the overall service quality of an edge application, encompassing the entire journey from the user device through the network to the edge server and back. To address the challenges that edge computing poses to guarantee end-to-end service quality, edge applications should implement adaptability techniques. These techniques enable applications to adjust their behavior in response to fluctuating conditions. Similarly, the edge infrastructure can be dynamically reallocated by shifting workloads between different edge servers based on current resource availability, network conditions, and application demands. In self-adaptive systems, this is typically achieved through a MAPE control loop (Monitor, Analyze, Plan, Execute), which allows to continuously optimize performance by monitoring changes, analyzing data, planning necessary adjustments, and executing modifications.
+End-to-end service quality refers to the overall service quality of an edge application, encompassing the entire journey from the user device through the network to the edge server and back. To address the challenges that edge computing poses to guarantee end-to-end service quality, edge applications should implement adaptability techniques. These techniques enable applications to adjust their behavior in response to fluctuating conditions. Similarly, the edge infrastructure can be dynamically reallocated by shifting workloads between different edge servers based on current resource availability, network conditions, and application demands. In self-adaptive systems, this is typically achieved through an MAPE control loop (Monitor, Analyze, Plan, Execute), which allows for continuous optimization of performance by monitoring changes, analyzing data, planning necessary adjustments, and executing modifications.
 
 
 
@@ -47,8 +47,8 @@ This version is the first release of SeQaM. There are some things still missing 
 
 ## Contribution
 
- See the [Contributing](https://git.inf.fh-dortmund.de/01/smart-edge-lab/emulate-edge-diagnostics-platform/-/blob/main/CONTRIBUTING.md) file for detailed guidelines on how to contribute to this project.
+See the [Contributing](https://git.inf.fh-dortmund.de/01/smart-edge-lab/emulate-edge-diagnostics-platform/-/blob/main/CONTRIBUTING.md) file for detailed guidelines on how to contribute to this project.
 
 
 ## Acknowledgment
-This work was conducted as part of project EMULATE, funded by the European Union and the German Federal Ministry of Economics and Climate Action under research grant 13IPC012.
+This work was conducted as part of the project EMULATE, funded by the European Union and the German Federal Ministry of Economics and Climate Action under research grant 13IPC012.
