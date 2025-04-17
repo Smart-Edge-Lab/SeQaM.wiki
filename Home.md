@@ -18,7 +18,8 @@ Moreover, the manager is designed for seamless deployment in emulated, laborator
 
 
 
-![deployment_scenarios](https://github.com/user-attachments/assets/10d7816b-aec0-4cef-9c7e-08bb4cecbc4a)
+
+![deployment_scenarios](https://github.com/user-attachments/assets/73558dc9-00f9-4242-b6e3-61e35ece6f4d)
 
 
 
@@ -31,8 +32,8 @@ End-to-end service quality refers to the overall service quality of an edge appl
 
 
 
-![motivation](https://github.com/user-attachments/assets/ad92ac2e-4ce4-4b28-9d67-241ef0a2fd84)
 
+![motivation](https://github.com/user-attachments/assets/7dbfe639-9440-4f77-aee8-a81549cee6d1)
 
 
 SeQaM introduces a solution for researchers, developers, and infrastructure providers to develop, implement, and test solutions that enhance end-to-end service quality in edge applications such as augmented reality, connected and autonomous vehicles, UAVs, etc. We are happy to hear about your use case and plan together a service quality management solution. 
