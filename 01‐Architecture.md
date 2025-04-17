@@ -87,9 +87,9 @@ This component is used to receive all the calls from the central components in S
 
 [stress_ng](https://wiki.ubuntu.com/Kernel/Reference/stress-ng) is used to generate controlled CPU and memory load on the distributed devices. It automatically runs inside the provided container and is utilized to simulate various load conditions (ramp, random, etc.).
 
-### 4. Custom Application
+### 4. Edge Application
 
-The Custom Application represents your custom server or client segment of the edge application. You must ensure that your custom application is configured to communicate with the Central Collector while instrumenting it to generate spans.
+The Edge Application represents your custom server or client segment of the edge application you want to monitor. You must ensure that your custom application is configured to communicate with the Central Collector while instrumenting it to generate spans.
 
 ## Installation Guide of Distributed Components
 
