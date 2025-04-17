@@ -49,7 +49,7 @@ This version is the first release of SeQaM. There are some things still missing 
 
 ## Contribution
 
-See the [Contributing](https://github.com/Smart-Edge-Lab/SeQaM/wiki/Contributing) file for detailed guidelines on how to contribute to this project.
+See the [Contributing](https://github.com/Smart-Edge-Lab/SeQaM/blob/main/Contributing.md) file for detailed guidelines on how to contribute to this project.
 
 
 ## Acknowledgment
