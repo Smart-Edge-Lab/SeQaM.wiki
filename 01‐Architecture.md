@@ -5,13 +5,13 @@ SeQaM implements 3 different types of components that are to be integrated with 
 
 
 * [**Central**](#1-central-components): These are the components that represent the core of SeQaM, implementing all its functionalities.
-* [**Distributed**](#2-distributed-components): These are the components that must be allocated together with the user equipment devices and servers that allocate the edge application (client and server segments). These components communicate with the central components to send data collected or execute events (e.g. trigger a cpu-load event in the distributed component)
+* [**Distributed**](#2-distributed-components): These are the components that must be allocated together with the user equipment devices and servers that allocate the edge application (client and server segments). These components communicate with the central components to send data collected or execute events (e.g. trigger a cpu-load event in a distributed component)
 * [**Network**](#3-network-components): These components are used to collect data and generate events in the network devices. 
 
 
 > 📝 **Note:**  The Service Planner and the Edge & Network Infrastructure Manager are components that do not belong to SeQaM but interact with it. Both should be part of edge computing scenarios.
 
-> * **Service Planner:** SeQaM abstracts this component, as each edge application may have distinct criteria for ensuring service quality. For example, key service quality metrics can be reducing the overall processing time (E2E latency), or the time measured from the occurrence of a service quality degradation event (e.g., overloaded server, congested network) until the initiation of corrective action (e.g. task offloading, service migration), or even reducing energy consumption. This component can retrieve data from SeQaM using the API, and the user is free to create its own logic for service planning.
+> * **Service Planner:** SeQaM abstracts this component, as each edge application may have distinct criteria for ensuring service quality. For example, key service quality metrics can be reducing the overall processing time (E2E latency), or the time measured from the occurrence of a service quality degradation event (e.g., overloaded server, congested network) until the initiation of corrective action (e.g. task offloading, service migration), or even reducing energy consumption. This component can retrieve data from SeQaM using the API, and the user is free to create their own logic for service planning.
 
 > * **Edge & Network Infrastructure Manager:** There is a requirement for a master who oversees resource allocation and orchestration, workload distribution, network awareness, and matchmaking. In the architecture, the Edge and Network Infrastructure Manager is an abstract representation of an entity that manages the edge infrastructure within the network of a particular provider. This component can retrieve data from SeQaM using the API and implement some logic or receive actions determined by the Service Planner that need to be implemented at the network or infrastructure level (e.g. assign more network bandwidth, increase the computing resources assigned to an application in the edge server, etc.). 
 
@@ -23,7 +23,7 @@ SeQaM implements 3 different types of components that are to be integrated with 
 
 # 1. Central Components
 
-The central components represent the core of SeQaM and are to be deployed isolated from the distributed and network components.
+The central components represent the core of SeQaM and are to be deployed isolated from the distributed and network components. Normally, you will install the central components in a separate machine connected to the edge network.
 
 ## Architecture
 ![Central_Components](https://github.com/user-attachments/assets/f4c710f8-c504-49d8-aef5-5fd3968d9dba)
@@ -32,7 +32,7 @@ The central components represent the core of SeQaM and are to be deployed isolat
 
 ### 1. Central Collector
 
-SeQaM uses [SigNoz](https://github.com/SigNoz/signoz) as the general tool for collection. The data is gathered using [OpenTelemetry](https://opentelemetry.io/) from the distributed components and sent to the distributed collectors. From there, each distributed collector sends to the central collector, which in turn stores the spans, logs, and metrics in a [clickhouse](https://clickhouse.com/) database.
+SeQaM uses [SigNoz](https://github.com/SigNoz/signoz) as the general tool for collection. The data is gathered using [OpenTelemetry](https://opentelemetry.io/) from the distributed components and sent to the distributed collectors. From there, each distributed collector sends to the central collector, which in turn stores the spans in a [clickhouse](https://clickhouse.com/) database.
 
 ### 2.  Web Frontend Console
 
@@ -58,7 +58,7 @@ This component provides integration capabilities with SeQaM, allowing for progra
 
 ## Installation Guide of Central Components
 
-For instructions on installing and setting up the necessary components, refer to the [Installation Guide](v1.0/Installation#deploying-distributed-components).
+For instructions on installing and setting up the necessary components, refer to the [Installation Guide](https://github.com/Smart-Edge-Lab/SeQaM/wiki/02%E2%80%90Installation).
 
 # 2. Distributed Components
 
@@ -67,44 +67,40 @@ These components are to be run in both `UEs` and `Servers` in your edge environm
 The collection includes traces and metrics.
 
 1. **Traces** are sent by your edge application once you have instrumented it using OpenTelemetry.
-2. **Metrics** are host metrics collected by the distributed collector, such as CPU, Memory, Network, etc. These are sent at regular intervals to the Central Collector.
+2. **Metrics** are host metrics collected by the distributed collector, such as CPU, Memory, Network, etc. These are sent at regular intervals to the Central Collector. The resolution of these intervals can be dynamically configured in SeQaM.
 
-If you don't care about these metrics, you can simplify the SeQaM architecture by directly pointing your OTLP endpoint in your client and server part to the Central Collector IP address. In such a case, you don´t need to run the Distributed Collector.
+If you don't care about these metrics, you can simplify the SeQaM architecture by directly pointing your OTLP endpoint in your client and server segments to the Central Collector IP address. In such a case, you don´t need to run the Distributed Collector.
 
 ## Architecture
-
-
-
-
 
 ![Distributed_Components](https://github.com/user-attachments/assets/3608529e-1d7d-4f99-8752-a7b841032db5)
 
 ### 1. Distributed Collector
 
-The Distributed Collector is mainly used to gather host metrics from the UEs and/or Servers where your application might run. Consider installing a Distributed Collector in each system where you want to collect metrics. The metrics collected are defined in the `host metrics` section of the `config.yaml` file
+The Distributed Collector is used to gather host metrics from the UEs and/or Servers where your application runs. Consider installing a Distributed Collector in each system where you want to collect host metrics. 
 
 ### 2. Distributed Event Manager
 
-This component is used to receive all the calls from the central component in SeQaM. It handles the infrastructure events, such as CPU and memory load. It also triggers the Distributed Collector.
+This component is used to receive all the calls from the central components in SeQaM. It handles infrastructure events, such as CPU and memory load. It also configures the resolution of metrics collection in the Distributed Collector. 
 
-### 3. stress_ng
+### 3. Load Generator
 
-[stress_ng](https://wiki.ubuntu.com/Kernel/Reference/stress-ng) is used to generate stress on the distributed devices, including CPU, memory, and other resources. It automatically runs inside the provided container and is utilized to simulate various load conditions.
+[stress_ng](https://wiki.ubuntu.com/Kernel/Reference/stress-ng) is used to generate controlled CPU and memory load on the distributed devices. It automatically runs inside the provided container and is utilized to simulate various load conditions (ramp, random, etc.).
 
 ### 4. Custom Application
 
-The Custom Application represents your custom server or client application. Ensure that your custom application is configured to communicate with the Distributed or Central Collector while instrumenting it.
+The Custom Application represents your custom server or client segment of the edge application. You must ensure that your custom application is configured to communicate with the Central Collector while instrumenting it to generate spans.
 
 ## Installation Guide of Distributed Components
 
-For instructions on installing and setting up the necessary components, refer to the [Installation Guide](v1.0/Installation#deploying-distributed-components).
+For instructions on installing and setting up the necessary components, refer to the [Installation Guide](https://github.com/Smart-Edge-Lab/SeQaM/wiki/02%E2%80%90Installation).
 
 
 # 3. Network Components
 
 The Network Components are used to collect data from network devices and simulate network conditions and traffic using SeQaM. As for now, the latest is supported using `iperf3` to generate network traffic, working in conjunction with the Event Orchestrator from the SeQaM component to handle network-related events. 
 
-These components are mainly intended to be used in emulated and laboratory environments. In real-world setups, the real network conditions are already there. For emulating a network topology, we use [containerlab](https://containerlab.dev/), but any other tool could be adapted. [Here](url), you can find a detailed explanation of how to set up ContainerLab to work with SeQaM. However, you can still implement your network with routers and devices and use SeQaM there.
+These components are mainly intended to be used in emulated and laboratory environments. In real-world setups, the real network conditions are already there. For emulating a network topology, we recommend using [containerlab](https://containerlab.dev/), but any other tool could be adapted.
 
 ## Architecture
 
