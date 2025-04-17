@@ -26,8 +26,9 @@ SeQaM implements 3 different types of components that are to be integrated with 
 The central components represent the core of SeQaM and are to be deployed isolated from the distributed and network components.
 
 ## Architecture
+![Central_Components](https://github.com/user-attachments/assets/f4c710f8-c504-49d8-aef5-5fd3968d9dba)
 
-![central](https://github.com/user-attachments/assets/2c95180e-0b31-4bd8-be48-d5dcf452227f)
+
 
 ### 1. Central Collector
 
@@ -73,8 +74,10 @@ If you don't care about these metrics, you can simplify the SeQaM architecture b
 ## Architecture
 
 
-![distributed](https://github.com/user-attachments/assets/8dd634e0-caa6-4e77-a2cb-8e50c958d9b3)
 
+
+
+![Distributed_Components](https://github.com/user-attachments/assets/3608529e-1d7d-4f99-8752-a7b841032db5)
 
 ### 1. Distributed Collector
 
