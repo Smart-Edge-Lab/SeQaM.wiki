@@ -75,7 +75,7 @@ If you don't care about these metrics, you can simplify the SeQaM architecture b
 
 ![Distributed_Components](https://github.com/user-attachments/assets/3608529e-1d7d-4f99-8752-a7b841032db5)
 
-### 1. Distributed Collector
+### 1. Distributed Metrics Collector
 
 The Distributed Collector is used to gather host metrics from the UEs and/or Servers where your application runs. Consider installing a Distributed Collector in each system where you want to collect host metrics. 
 
@@ -83,7 +83,7 @@ The Distributed Collector is used to gather host metrics from the UEs and/or Ser
 
 This component is used to receive all the calls from the central components in SeQaM. It handles infrastructure events, such as CPU and memory load. It also configures the resolution of metrics collection in the Distributed Collector. 
 
-### 3. Load Generator
+### 3. Distributed Load Generator
 
 [stress_ng](https://wiki.ubuntu.com/Kernel/Reference/stress-ng) is used to generate controlled CPU and memory load on the distributed devices. It automatically runs inside the provided container and is utilized to simulate various load conditions (ramp, random, etc.).
 
