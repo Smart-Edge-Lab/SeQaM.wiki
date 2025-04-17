@@ -69,7 +69,7 @@ The collection includes traces and metrics.
 1. **Traces** are sent by your edge application once you have instrumented it using OpenTelemetry.
 2. **Metrics** are host metrics collected by the distributed collector, such as CPU, Memory, Network, etc. These are sent at regular intervals to the Central Collector. The resolution of these intervals can be dynamically configured in SeQaM.
 
-If you don't care about these metrics, you can simplify the SeQaM architecture by directly pointing your OTLP endpoint in your client and server segments to the Central Collector IP address. In such a case, you don´t need to run the Distributed Collector.
+If you don't care about these metrics, you can simplify the SeQaM architecture by directly pointing your OTLP endpoint in your client and server segments to the Central Collector IP address. In such a case, you don´t need to run the Distributed Components, but just your instrumented edge application to get the generated spans.
 
 ## Architecture
 
