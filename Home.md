@@ -18,7 +18,8 @@ Moreover, the manager is designed for seamless deployment in emulated, laborator
 
 
 
-![Deployment_scenarios](https://github.com/user-attachments/assets/aaf0ae74-7f92-4ade-bf86-809722ded3b1)
+![deployment_scenarios](https://github.com/user-attachments/assets/10d7816b-aec0-4cef-9c7e-08bb4cecbc4a)
+
 
 
 ## Motivation/Problem
@@ -30,8 +31,8 @@ End-to-end service quality refers to the overall service quality of an edge appl
 
 
 
+![motivation](https://github.com/user-attachments/assets/ad92ac2e-4ce4-4b28-9d67-241ef0a2fd84)
 
-![SeQaM-Motivation](https://github.com/user-attachments/assets/b5850c0f-73f1-4149-bdae-131a1e861bcd)
 
 
 SeQaM introduces a solution for researchers, developers, and infrastructure providers to develop, implement, and test solutions that enhance end-to-end service quality in edge applications such as augmented reality, connected and autonomous vehicles, UAVs, etc. We are happy to hear about your use case and plan together a service quality management solution. 
@@ -47,7 +48,7 @@ This version is the first release of SeQaM. There are some things still missing 
 
 ## Contribution
 
-See the [Contributing](https://git.inf.fh-dortmund.de/01/smart-edge-lab/emulate-edge-diagnostics-platform/-/blob/main/CONTRIBUTING.md) file for detailed guidelines on how to contribute to this project.
+See the [Contributing](https://github.com/Smart-Edge-Lab/SeQaM/wiki/Contributing) file for detailed guidelines on how to contribute to this project.
 
 
 ## Acknowledgment
