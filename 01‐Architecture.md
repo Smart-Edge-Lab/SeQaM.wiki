@@ -102,9 +102,9 @@ The Network Components are used to collect data from network devices and simulat
 
 There are two types of network components:
 
-* **Network loader:** It is used to generate network load in the core network. As for now, this is supported using `iperf3` to generate network traffic, working in conjunction with the Event Orchestrator from the SeQaM component to handle network-related events. 
+* **Network Loader:** It is used to generate network load in the core network. As for now, this is supported using `iperf3` to generate network traffic, working in conjunction with the Event Manager to handle network-related events. 
 
-* **Network Spy:** This component is used to collect detailed information about the network traffic passing through a link. Therefore, it is needed to install a network switch to perform port mirroring. The component collects and filters data at regular intervals, which is sent by the Main Collector.
+* **Network Spy:** This component is used to collect detailed information about the network traffic passing through a link. The component collects and filters data at regular intervals, which is sent by the Main Collector.
 
 These components are mainly intended to be used in emulated and laboratory environments. In real-world setups, the real network conditions are already there, and it will be difficult to do traffic mirroring. For emulating a network topology, we recommend using [containerlab](https://containerlab.dev/), but any other tool could be adapted.
 
@@ -135,7 +135,7 @@ Make sure you place the load-client and load-server in the direction you desire 
 
 ### 1. Network Spy
 
-The network spy uses TCP DUMP to collect and filter data from the traffic flowing through the monitored interface. This needs to be allocated on a separate machine. The capabilities of such ma achine will depend on the amount of traffic flowing.
+The network spy uses TCP DUMP to collect and filter data from the traffic flowing through the monitored interface. Therefore, it is needed to install a network switch to perform port mirroring. This component needs to be allocated on a separate machine. The capabilities of such a machine will depend on the amount of traffic flowing.
 
 ![net_spy](https://github.com/user-attachments/assets/a06759af-9b53-4e22-84ba-c690ac81b4c3)
 
