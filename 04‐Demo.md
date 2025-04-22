@@ -117,9 +117,7 @@ The IP addresses of all the devices, except of routers, will be resolved automat
 The platform allows us to control all the declared devices and to observe their status using so-called commands.
 
 
-### 4. Control platform
-
-#### 4.1. Starting the platform and deploying the components
+### 4. Starting the platform and deploying the components
 
 Let's open the `env` file on the configuration dot-folder `~/.seqam_fh_dortmund_project_emulate` and update the `SEQAM_CENTRAL_HOST` variable with the domain name of the machine `Demo-Client`, where we are going to deploy the central component, and update the `MECS_WARE_5G_URL`, `MECS_WARE_5G_LOGIN`, `MECS_WARE_5G_PASSWORD` variables with the 5G controlling software credentials.
 
@@ -800,6 +798,9 @@ Let's check the latest metrics on the "server1" device using the `GET /metrics` 
 
 From the "cpu_load" field, we can see that the device CPU is more or less idle now. You can see cpu preassure, memory and networking measures here as well.  
 
+
+### 5. Control the platform with "commands"
+
 Now, let's return to the "Chat" window in the web browser and type the "help" command. It will output you a list of possible "commands":
 
 ```text
@@ -1100,3 +1101,333 @@ UNDER STRESS:
 ```
 
 It means that a lot of data (a bit more than `500` Mbits) is being sent every second from the `Demo-Client` machine where the `load-client` and `server1` are deployed.
+
+
+Let's check the router metrics with the `GET /routers/{host}/metrics` API call, setting the `host` parameter to "router1" and the `from_cache` parameter to `true`:
+
+```json
+{
+  "time": 1745316706.7120934,
+  "interfaces": [
+    {
+      "nic": "eth0",
+      "bytes_sent": 42353596,
+      "bytes_recv": 4232390,
+      "bytes_sent_per_second": 99.78308149883595,
+      "bytes_recv_per_second": 9.978308149883595,
+      "packets_sent": 2867,
+      "packets_recv": 6752,
+      "bandwidth": 1000000000,
+      "up_link_utilization": 0.00007982646519906876,
+      "dn_link_utilization": 0.000007982646519906876
+    },
+    {
+      "nic": "eth1",
+      "bytes_sent": 42353593,
+      "bytes_recv": 4232406,
+      "bytes_sent_per_second": 99.78308149883595,
+      "bytes_recv_per_second": 9.978308149883595,
+      "packets_sent": 7245,
+      "packets_recv": 590,
+      "bandwidth": 1000000000,
+      "up_link_utilization": 0.00007982646519906876,
+      "dn_link_utilization": 0.000007982646519906876
+    },
+    {
+      "nic": "eth2",
+      "bytes_sent": 42353580,
+      "bytes_recv": 4232392,
+      "bytes_sent_per_second": 99.78308149883595,
+      "bytes_recv_per_second": 9.978308149883595,
+      "packets_sent": 2767,
+      "packets_recv": 4290,
+      "bandwidth": 1000000000,
+      "up_link_utilization": 0.00007982646519906876,
+      "dn_link_utilization": 0.000007982646519906876
+    }
+  ],
+  "cpu": [
+    {
+      "core": 1,
+      "percentage": 29
+    },
+    {
+      "core": 2,
+      "percentage": 15
+    },
+    {
+      "core": 3,
+      "percentage": 56
+    },
+    {
+      "core": 4,
+      "percentage": 85
+    }
+  ],
+  "memory": {
+    "total": 8415,
+    "available": 3965
+  },
+  "base_metrics": {
+    "processor_memory_pull": {
+      "free": "3847",
+      "used": "5859"
+    },
+    "io_memory_pull": {
+      "free": "4884",
+      "used": "1937"
+    },
+    "cpu": {
+      "last_5_seconds": "399"
+    }
+  }
+}
+```
+
+We can get several last readings for particular router interface using the `GET /routers/{router_name}/load` API call. So we set `router_name` to `router1`, `nic` to `eth1` and `limit` to `2` and receive:
+
+```json
+[
+  {
+    "host": "router/router1",
+    "time": "2025-04-22T10:24:21",
+    "nic": "eth1",
+    "bytes_sent": 99,
+    "bytes_recv": 9,
+    "cum_bytes_sent": 42428913,
+    "cum_bytes_recv": 4239932,
+    "time_diff": 1.0014314651489258
+  },
+  {
+    "host": "router/router1",
+    "time": "2025-04-22T10:24:20",
+    "nic": "eth1",
+    "bytes_sent": 99,
+    "bytes_recv": 9,
+    "cum_bytes_sent": 42428813,
+    "cum_bytes_recv": 4239922,
+    "time_diff": 1.0012950897216797
+  }
+]
+```
+
+You see that `time_diff` is approximately one second as was configured in the `"sampling_interval": 1000,` on the `ScenarioConfig.json` for the router `router1`.
+
+The same call for the router `demo` outputs:
+
+```json
+[
+  {
+    "host": "router/demo",
+    "time": "2025-04-22T10:28:41",
+    "nic": "eth1",
+    "bytes_sent": 99,
+    "bytes_recv": 9,
+    "cum_bytes_sent": 42505907,
+    "cum_bytes_recv": 4244662,
+    "time_diff": 5.006640911102295
+  },
+  {
+    "host": "router/demo",
+    "time": "2025-04-22T10:28:36",
+    "nic": "eth1",
+    "bytes_sent": 99,
+    "bytes_recv": 9,
+    "cum_bytes_sent": 42505407,
+    "cum_bytes_recv": 4244612,
+    "time_diff": 5.000458717346191
+  }
+]
+```
+
+where `time_diff` is approximately five seconds, which is the default value for the `sampling_interval`.
+
+We can change the sampling interval with the `watch_device` command. The `help watch_device` outputs the following manual:
+
+```shell
+watch_device [comment:str] src_device_type:ue|server|router|5g_ue src_device_name:str interval:int [metrics:str]
+```
+
+So we change the sampling interval for router `demo` to, say, three seconds:
+
+```shell
+watch_device src_device_type:router src_device_name:demo interval:3000
+```
+
+After the command was executed, we can get the collected router load samples with the `GET /routers/{router_name}/load` call again and ensure that the sampling interval really changed:
+
+```json
+[
+  {
+    "host": "router/demo",
+    "time": "2025-04-22T11:56:49",
+    "nic": "eth1",
+    "bytes_sent": 99,
+    "bytes_recv": 9,
+    "cum_bytes_sent": 43034328,
+    "cum_bytes_recv": 4297412,
+    "time_diff": 3.0013105869293213
+  },
+  {
+    "host": "router/demo",
+    "time": "2025-04-22T11:56:46",
+    "nic": "eth1",
+    "bytes_sent": 99,
+    "bytes_recv": 9,
+    "cum_bytes_sent": 43034028,
+    "cum_bytes_recv": 4297382,
+    "time_diff": 3.0004513263702393
+  }
+]
+```
+
+We can use the same `watch_device` command to update the sampling interval for another devices, like servers (`src_device_type:server`), user equipment (`src_device_type:ue`), or 5G user equipment devices (`src_device_type:5g_ue`).
+
+
+### 6. Use an `ExperimentConfig.json`
+
+User can automate triggering of all the commands using the `ExperimentConfig.json` file. An example content of the file is as follows:
+
+```json
+{
+  "experiment_name": "Short Integration Test",
+  "eventList": [
+    {
+      "command": "watch_device src_device_type:5g_ue src_device_name:MECS-IPC interval:3000 metrics:status",
+      "executionTime": 0
+    },
+    {
+      "command": "watch_device src_device_type:server src_device_name:server1 interval:100",
+      "executionTime": 0
+    },
+    {
+      "command": "nop time:10s comment:'Collect 5G UE status every 3 seconds and server status every 1/10 second'",
+      "executionTime": 0
+    },
+    {
+      "command": "watch_device src_device_type:5g_ue src_device_name:MECS-IPC interval:8000",
+      "executionTime": 10000
+    },
+    {
+      "command": "watch_device src_device_type:server src_device_name:server1 interval:500",
+      "executionTime": 10000
+    },
+    {
+      "command": "cpu_load src_device_type:server src_device_name:server1 cores:0 load:50 time:20s comment:'Collect 5G UE status and RTT every 8 seconds, server status every 1/2 second'",
+      "executionTime": 10000
+    },
+    {
+      "command": "watch_device src_device_type:5g_ue src_device_name:MECS-IPC interval:10000",
+      "executionTime": 30000
+    },
+    {
+      "command": "watch_device src_device_type:server src_device_name:server1 interval:1000",
+      "executionTime": 30000
+    },
+    {
+      "command": "memory_load src_device_type:server src_device_name:server2 workers:5 load:20m time:10s comment:'Collect 5G UE status and RTT every 10 seconds, and server status every second'",
+      "executionTime": 30000
+    },
+    {
+      "command": "network_load src_device_type:ue src_device_name:load-client dst_device_type:server dst_device_name:load-server load:500 time:20s comment:'Collect 5G UE status and RTT every 10 seconds, and server status every second'",
+      "executionTime": 30000
+    },
+    {
+      "command": "nop time:10s comment:'Collect 5G UE status and RTT every 10 seconds, and server status every second'",
+      "executionTime": 50000
+    },
+    {
+      "command": "watch_device src_device_type:5g_ue src_device_name:MECS-IPC interval:100000",
+      "executionTime": 60000
+    },
+    {
+      "command": "watch_device src_device_type:server src_device_name:server1 interval:100000",
+      "executionTime": 60000
+    },
+    {
+      "command": "exit",
+      "executionTime": 60001
+    }
+  ]
+}
+```
+
+where `experiment_name` is the name of the experiment that will appear in the list of conducted experiments; `eventList` is the sequence of commands that will be applied during the experiment at time `executionTime` since the start of the experiment.
+
+The first command
+```json
+{
+  "command": "watch_device src_device_type:5g_ue src_device_name:MECS-IPC interval:3000 metrics:status",
+  "executionTime": 0
+}
+```
+
+means that we are watching the status (`metrics:status`) of a 5G user equipment device with name `MECS-IPC` every three seconds (`interval:3000`) since the very begin of the experiment (`"executionTime": 0`).
+
+The second command
+
+```json
+{
+  "command": "watch_device src_device_type:server src_device_name:server1 interval:100",
+  "executionTime": 0
+}
+```
+
+means that simultaneously with the first watch (`"executionTime": 0`), we are watching the `server1` device every 1/10 second `interval:100`.
+
+The third `nop` command is used to label a span of time with a human-readable comment:
+
+```json
+{
+  "command": "nop time:10s comment:'Collect 5G UE status every 3 seconds and server status every 1/10 second'",
+  "executionTime": 0
+}
+```
+
+Actually, any command, including the stress one, can be enrichen with a comment, for example:
+
+```json
+{
+  "command": "cpu_load src_device_type:server src_device_name:server1 cores:0 load:50 time:20s comment:'Collect 5G UE status and RTT every 8 seconds, server status every 1/2 second'",
+  "executionTime": 10000
+}
+```
+
+Let's start the client part of our example app and begin the experiment hitting the following command in the "Chat" window:
+
+```shell
+start_module module:experiment_dispatcher
+```
+
+this command produces a lot of output in the "Chat" window. Wait a minute until you find a message
+
+```
+4/22/2025, 3:02:02 PM ExperimentDispatcher >>> Experiment Short Integration Test-22.04.2025T13:00:59 is finished
+```
+
+indicating that the experiment is finished.
+
+
+### 7. Investigating the experiment results
+
+Now let's open the API page again and execute the `GET /experiments` API call. This call outputs the list of conducted experiments, that consist of only one experiment so far:
+
+```json
+[
+  "Short Integration Test-22.04.2025T13:00:59"
+]
+```
+
+Also, we need to check the list of running [instrumented](#2-instrument-the-app) apps using the `GET /apps` API call. It outputs the following:
+
+```json
+[
+  "demo-dnn-partitioning",
+  "experiment_dispatcher_fh_dortmund_project_emulate"
+]
+```
+
+where `demo-dnn-partitioning` is our instrumented example app; `experiment_dispatcher_fh_dortmund_project_emulate` is a platform component conducting the experiments itself.
+
+Let's execute another API call `GET /experiments/{exp_name}/apps/{app_name}`, substituting the `exp_name` with `"Short Integration Test-22.04.2025T13:00:59"` and `app_name` with `demo-dnn-partitioning`. It outputs experiment statistics grouped by so-called [experiment segments](demo-experiment-segments.json)
+
