@@ -1297,7 +1297,11 @@ User can automate triggering of all the commands using the `ExperimentConfig.jso
       "executionTime": 0
     },
     {
-      "command": "watch_device src_device_type:server src_device_name:server1 interval:100",
+      "command": "watch_device src_device_type:server src_device_name:server2 interval:100",
+      "executionTime": 0
+    },
+    {
+      "command": "watch_device src_device_type:ue src_device_name:client interval:3000",
       "executionTime": 0
     },
     {
@@ -1309,11 +1313,11 @@ User can automate triggering of all the commands using the `ExperimentConfig.jso
       "executionTime": 10000
     },
     {
-      "command": "watch_device src_device_type:server src_device_name:server1 interval:500",
+      "command": "watch_device src_device_type:server src_device_name:server2 interval:500",
       "executionTime": 10000
     },
     {
-      "command": "cpu_load src_device_type:server src_device_name:server1 cores:0 load:50 time:20s comment:'Collect 5G UE status and RTT every 8 seconds, server status every 1/2 second'",
+      "command": "cpu_load src_device_type:server src_device_name:server2 cores:0 load:50 time:20s comment:'Collect 5G UE status and RTT every 8 seconds, server status every 1/2 second'",
       "executionTime": 10000
     },
     {
@@ -1321,7 +1325,7 @@ User can automate triggering of all the commands using the `ExperimentConfig.jso
       "executionTime": 30000
     },
     {
-      "command": "watch_device src_device_type:server src_device_name:server1 interval:1000",
+      "command": "watch_device src_device_type:server src_device_name:server2 interval:1000",
       "executionTime": 30000
     },
     {
@@ -1341,7 +1345,11 @@ User can automate triggering of all the commands using the `ExperimentConfig.jso
       "executionTime": 60000
     },
     {
-      "command": "watch_device src_device_type:server src_device_name:server1 interval:100000",
+      "command": "watch_device src_device_type:server src_device_name:server2 interval:100000",
+      "executionTime": 60000
+    },
+    {
+      "command": "watch_device src_device_type:ue src_device_name:client interval:100000",
       "executionTime": 60000
     },
     {
@@ -1368,14 +1376,14 @@ The second command
 
 ```json
 {
-  "command": "watch_device src_device_type:server src_device_name:server1 interval:100",
+  "command": "watch_device src_device_type:server src_device_name:server2 interval:100",
   "executionTime": 0
 }
 ```
 
-means that simultaneously with the first watch (`"executionTime": 0`), we are watching the `server1` device every 1/10 second `interval:100`.
+means that simultaneously with the first watch (`"executionTime": 0`), we are watching the `server2` device every 1/10 second `interval:100`.
 
-The third `nop` command is used to label a span of time with a human-readable comment:
+The `nop` command is used to label a span of time with a human-readable comment:
 
 ```json
 {
@@ -1388,12 +1396,45 @@ Actually, any command, including the stress one, can be enrichen with a comment,
 
 ```json
 {
-  "command": "cpu_load src_device_type:server src_device_name:server1 cores:0 load:50 time:20s comment:'Collect 5G UE status and RTT every 8 seconds, server status every 1/2 second'",
+  "command": "cpu_load src_device_type:server src_device_name:server2 cores:0 load:50 time:20s comment:'Collect 5G UE status and RTT every 8 seconds, server status every 1/2 second'",
   "executionTime": 10000
 }
 ```
 
-Let's start the client part of our example app and begin the experiment hitting the following command in the "Chat" window:
+Let's start the client part of our example app together with the client ue component on a laptop.
+The client ue component is getting registered in the platform API and is enriched with the IP address and URI paths in the output of `GET /config/ScenarioConfig.json`:
+
+```json
+{
+  "distributed": {
+    "ue": [
+      {
+        "name": "client",
+        "component_type": "distributed_event_manager",
+        "port": 9011,
+        "description": "client",
+        "host": "172.22.229.149",
+        "paths": [
+          {
+            "event": {
+              "endpoint": "/event/"
+            },
+            "cpu_load": {
+              "endpoint": "/event/stress/cpu_load"
+            },
+            "memory_load": {
+              "endpoint": "/event/stress/memory_load"
+            },
+            "watch_device": {
+              "endpoint": "/event/watch"
+            }
+          }
+        ]
+      },
+      ...
+```
+
+Now begin the experiment hitting the following command in the "Chat" window:
 
 ```shell
 start_module module:experiment_dispatcher
@@ -1431,3 +1472,241 @@ where `demo-dnn-partitioning` is our instrumented example app; `experiment_dispa
 
 Let's execute another API call `GET /experiments/{exp_name}/apps/{app_name}`, substituting the `exp_name` with `"Short Integration Test-22.04.2025T13:00:59"` and `app_name` with `demo-dnn-partitioning`. It outputs experiment statistics grouped by so-called [experiment segments](demo-experiment-segments.json)
 
+An experiment segment is a portion of time during what one or more stress or nop commands are happening in parallel.
+
+For example, the first segment consist of only one command and looks like:
+
+```json
+{
+  "commands": [
+      "nop comment:Collect 5G UE status every 3 seconds and server status every 1/10 second time:10s"
+  ],
+  "indexes": [
+      0
+  ],
+  "start_time": 1745407481748,
+  "end_time": 1745407491748,
+  "span_statistics": [
+      {
+          "name": "e2e-latency",
+          "min_duration": 97.0,
+          "avg_duration": 196.0,
+          "max_duration": 261.0,
+          "count": 51
+      },
+      {
+          "name": "4-client-render-result",
+          "min_duration": 3.0,
+          "avg_duration": 5.0,
+          "max_duration": 12.0,
+          "count": 51
+      },
+      {
+          "name": "1-client-preprocessing",
+          "min_duration": 45.0,
+          "avg_duration": 140.0,
+          "max_duration": 207.0,
+          "count": 51
+      },
+      {
+          "name": "3-client-receive-data",
+          "min_duration": 0.0,
+          "avg_duration": 0.0,
+          "max_duration": 0.0,
+          "count": 51
+      },
+      {
+          "name": "2-client-send-data",
+          "min_duration": 45.0,
+          "avg_duration": 50.0,
+          "max_duration": 56.0,
+          "count": 50
+      }
+  ],
+  "metrics": [...],
+  "router_metrics": [...],
+  "net_spy_metrics": [...],
+  "five_g_ue_status": [...],
+  "five_g_ue_rtt": [...],
+  "start_time_human_readable": "2025-04-23T11:24:41.748000Z",
+  "end_time_human_readable": "2025-04-23T11:24:51.748000Z",
+  "duration": 10000
+}
+```
+
+The segment lasts for 10000 milliseconds (see `"duration": 10000` field) or 10 seconds as expected. During this segment the platform aggregated the span statistics in the `"span_statistics"` field; collected CPU, memory and network metrics in the `"metrics"` field; router metrics in the `"router_metrics"` field; link utilization metrics in the `"net_spy_metrics"` field; 5G user equipment status and round trip time in the `"five_g_ue_status"` and `"five_g_ue_rtt"` fields. 
+
+We can ensure that during that segment we really collect CPU, memory and network metrics every 1/10 second expanding the `"metrics"` field and examining the `"t1_t0"` value:
+
+```json
+{
+  "commands": [
+      "nop comment:Collect 5G UE status every 3 seconds and server status every 1/10 second time:10s"
+  ],
+  "indexes": [...],
+  "start_time": 1745407481748,
+  "end_time": 1745407491748,
+  "span_statistics": [...],
+  "metrics": [
+      {
+          "host": "server2.server",
+          "time": 1745407482.2817087,
+          "cpu_state": {
+              "cpu": {
+                  "cpu_load": [...],
+                  "t0": 1745407482.18046,
+                  "t0_datetime": "2025-04-23T11:24:42.180460",
+                  "t1": 1745407482.2817087,
+                  "t1_datetime": "2025-04-23T11:24:42.281709",
+                  "t1_t0": 0.10124874114990234
+```
+
+The second twenty seconds long segment is as follows:
+
+```json
+{
+    "commands": [
+        "cpu_load comment:Collect 5G UE status and RTT every 8 seconds, server status every 1/2 second src_device_type:server src_device_name:server2 time:20s load:50 cores:0"
+    ],
+    "start_time": 1745407491875,
+    "end_time": 1745407511743,
+    "span_statistics": [
+        {
+            "name": "e2e-latency",
+            "min_duration": 102.0,
+            "avg_duration": 207.0,
+            "max_duration": 282.0,
+            "count": 95
+        },
+        {
+            "name": "4-client-render-result",
+            "min_duration": 3.0,
+            "avg_duration": 5.0,
+            "max_duration": 8.0,
+            "count": 95
+        },
+        {
+            "name": "1-client-preprocessing",
+            "min_duration": 38.0,
+            "avg_duration": 135.0,
+            "max_duration": 206.0,
+            "count": 95
+        },
+        {
+            "name": "3-client-receive-data",
+            "min_duration": 0.0,
+            "avg_duration": 0.0,
+            "max_duration": 0.0,
+            "count": 95
+        },
+        {
+            "name": "2-client-send-data",
+            "min_duration": 52.0,
+            "avg_duration": 65.0,
+            "max_duration": 80.0,
+            "count": 96
+        }
+    ],
+    "metrics": [...],
+    "router_metrics": [...],
+    "net_spy_metrics": [...],
+    "five_g_ue_status": [...],
+    "five_g_ue_rtt": [...],
+    "start_time_human_readable": "2025-04-23T11:24:51.875000Z",
+    "end_time_human_readable": "2025-04-23T11:25:11.743000Z",
+    "duration": 19868
+}
+```
+
+We can see that the CPU load affected the latency a little bit.
+
+The third ten seconds segment comprises both network and memory load simultaneously:
+
+```json
+{
+    "commands": [
+        "network_load comment:Collect 5G UE status and RTT every 10 seconds, and server status every second src_device_type:ue src_device_name:load-client time:20s load:500 dst_device_type:server dst_device_name:load-server",
+        "memory_load comment:Collect 5G UE status and RTT every 10 seconds, and server status every second src_device_type:server src_device_name:server2 time:10s load:20m workers:5"
+    ],
+    "start_time": 1745407511938,
+    "end_time": 1745407521786,
+    "span_statistics": [
+        {
+            "name": "e2e-latency",
+            "min_duration": 173.0,
+            "avg_duration": 199.0,
+            "max_duration": 252.0,
+            "count": 49
+        },
+        {
+            "name": "4-client-render-result",
+            "min_duration": 4.0,
+            "avg_duration": 6.0,
+            "max_duration": 10.0,
+            "count": 49
+        },
+        {
+            "name": "1-client-preprocessing",
+            "min_duration": 107.0,
+            "avg_duration": 138.0,
+            "max_duration": 195.0,
+            "count": 49
+        },
+        {
+            "name": "3-client-receive-data",
+            "min_duration": 0.0,
+            "avg_duration": 0.0,
+            "max_duration": 0.0,
+            "count": 49
+        },
+        {
+            "name": "2-client-send-data",
+            "min_duration": 47.0,
+            "avg_duration": 53.0,
+            "max_duration": 66.0,
+            "count": 50
+        }
+    ],
+    "metrics": [...],
+    "router_metrics": [...],
+    "net_spy_metrics": [...],
+    "five_g_ue_status": [...],
+    "five_g_ue_rtt": [...],
+    "start_time_human_readable": "2025-04-23T11:25:11.938000Z",
+    "end_time_human_readable": "2025-04-23T11:25:21.786000Z",
+    "duration": 9848
+}
+```
+
+Afther that segment, the ten second memory load (see `memory_load ... time:10s ...`) is completed, but the twenty second network load (see `network_load ... time:20s ...`) is still ongoing for another ten seconds:
+
+```json
+{
+    "commands": [
+        "network_load comment:Collect 5G UE status and RTT every 10 seconds, and server status every second src_device_type:ue src_device_name:load-client time:20s load:500 dst_device_type:server dst_device_name:load-server"
+    ],
+    "indexes": [
+        2
+    ],
+    "start_time": 1745407521786,
+    "end_time": 1745407531710,
+    "span_statistics": [...],
+    "metrics": [...],
+    "router_metrics": [...],
+    "net_spy_metrics": [...],
+    "five_g_ue_status": [...],
+    "five_g_ue_rtt": [...],
+    "start_time_human_readable": "2025-04-23T11:25:21.786000Z",
+    "end_time_human_readable": "2025-04-23T11:25:31.710000Z",
+    "duration": 9924
+}
+```
+
+
+## Conclusion
+
+We demonstrated the use of the platform to investigate the effect of different conditions on an example client-server app performance. 
+
+We did it using a so-called "Chat" window and the platform API.
+
+It allows us to develop and test algorithms controlling the quality of the app service.
