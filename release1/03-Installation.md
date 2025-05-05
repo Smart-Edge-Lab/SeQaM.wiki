@@ -18,7 +18,7 @@ The components have the following requirements:
 * **Central**
   - **Ubuntu** 20.04 LTS or **Alpine Linux** 3.20
   - **Git**: 2.43.0 or newer
-    - it is required to clone the SigNoz repository. If you are going to deploy SigNoz somewhere else or use its cloud version, then you can skip this dependency
+  - **Signoz**: v0.49.0 from https://github.com/SigNoz/signoz/archive/refs/tags/v0.49.0.tar.gz . If you are going to deploy SigNoz somewhere else or use its cloud version, then you can skip this dependency
   - Your favorite text editor to edit configuration files
   - **Docker**: v20.10.22 or newer
   - **Docker Compose**: v2.29.7 or newer
