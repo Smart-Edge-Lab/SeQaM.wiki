@@ -85,7 +85,7 @@ Run
 
 This script creates a hidden folder named `.seqam_fh_dortmund_project_emulate` in your home directory `/home/<your_username>`: 
 
-![Install config](imgs/install-config.png)
+![Install config](https://raw.githubusercontent.com/wiki/Smart-Edge-Lab/SeQaM/release1/imgs/install-config.png)
 
 This folder contains an ssh key pair and important configuration files that need to be modified to suit your specific setup.
 
@@ -126,7 +126,7 @@ Execute
 
 This may take a while as it will build docker images for all the components:
 
-![Building docker images](imgs/building-docker-images.png)
+![Building docker images](https://raw.githubusercontent.com/wiki/Smart-Edge-Lab/SeQaM/release1/imgs/building-docker-images.png)
 
 Run
 ```shell
@@ -194,7 +194,7 @@ The central collector can be still separated as it is a completely isolated unit
 
 Copy the content of the `bare-composes/seqam-central/` folder from the **Builder** computer (the machine where you have built the docker images) to the computer where you are going to deploy the **Central** components:
 
-![Copy central files](imgs/copy-central-files.png)
+![Copy central files](https://raw.githubusercontent.com/wiki/Smart-Edge-Lab/SeQaM/release1/imgs/copy-central-files.png)
 
 Go to the **Central** computer, navigate to the `seqam-central` folder and run
 
@@ -204,11 +204,11 @@ Go to the **Central** computer, navigate to the `seqam-central` folder and run
 
 it should load docker images of the **Central** components:
 
-![Load central docker images](imgs/load-central-docker-images.png)
+![Load central docker images](https://raw.githubusercontent.com/wiki/Smart-Edge-Lab/SeQaM/release1/imgs/load-central-docker-images.png)
 
 You can see the loaded docker images:
 
-![Docker image list](imgs/docker-image-list.png)
+![Docker image list](https://raw.githubusercontent.com/wiki/Smart-Edge-Lab/SeQaM/release1/imgs/docker-image-list.png)
 
 
 
@@ -220,7 +220,7 @@ docker compose up -d
 
 It should start all the **Central** components:
 
-![Start central components](imgs/start-central-components.png)
+![Start central components](https://raw.githubusercontent.com/wiki/Smart-Edge-Lab/SeQaM/release1/imgs/start-central-components.png)
 
 > ⚠️  **Warning:**  
 > The API component requires Signoz (clickhouse) to be running as it implements database migrations when 
@@ -230,7 +230,7 @@ It should start all the **Central** components:
 
 Now navigate your web-browser to the ***IP-of-the-Central-computer*:8000**. A "chat" window should open. Type "hello" in the input field and press \<ENTER\>. You should see a response like below:
 
-![SeQaM Chat](imgs/seqam-chat.png)
+![SeQaM Chat](https://raw.githubusercontent.com/wiki/Smart-Edge-Lab/SeQaM/release1/imgs/seqam-chat.png)
 
 To ***stop*** the platform
 
@@ -258,7 +258,7 @@ scp -r bare-composes/seqam-distributed-event-manager/ user_name@distributed_devi
 
 Make sure to replace `user_name` and `distributed_device_IP` with the appropriate username and IP address of a distributed machine:
 
-![Copy distributed files](imgs/copy-distributed-files.png)
+![Copy distributed files](https://raw.githubusercontent.com/wiki/Smart-Edge-Lab/SeQaM/release1/imgs/copy-distributed-files.png)
 
 Once the files are in place, go to the **Distributed** device, navigate to the `seqam-distributed-event-manager` directory and run
 
@@ -268,7 +268,7 @@ Once the files are in place, go to the **Distributed** device, navigate to the `
 
 it should load the docker image:
 
-![Load distributed docker image](imgs/load-distributed-docker-image.png)
+![Load distributed docker image](https://raw.githubusercontent.com/wiki/Smart-Edge-Lab/SeQaM/release1/imgs/load-distributed-docker-image.png)
 
 Deploy the distributed components by running the following commands:
 
@@ -302,7 +302,7 @@ To ***stop*** the distributed components just press \<CTRL\>+\<C\>.
 
 Copy the content of the `bare-composes/seqam-network-event-manager/` directory from the **Builder** computer to the machine/VM that will represent the Load Client:
 
-![Copy network files](imgs/copy-network-files.png)
+![Copy network files](https://raw.githubusercontent.com/wiki/Smart-Edge-Lab/SeQaM/release1/imgs/copy-network-files.png)
 
 Go to the computer where you are going to run the **Network** component, navigate to the `seqam-network-event-manager` directory, and load the docker image with
 
@@ -317,7 +317,7 @@ Deploy the Network components on by running the following command
 docker compose up
 ```
 
-![Run network component](imgs/run-network-component.png)
+![Run network component](https://raw.githubusercontent.com/wiki/Smart-Edge-Lab/SeQaM/release1/imgs/run-network-component.png)
 
 To ***stop*** the component just press \<CTRL\>+\<C\>.
 
@@ -333,7 +333,7 @@ To simulate traffic and handle performance measurements, start one more instance
 }
 ```
 
-![Configure load server](imgs/configure-load-server.png)
+![Configure load server](https://raw.githubusercontent.com/wiki/Smart-Edge-Lab/SeQaM/release1/imgs/configure-load-server.png)
 
 
 This `load-server` will run iperf3 in the background, listening for incoming client connections for bandwidth testing.
@@ -349,15 +349,15 @@ Run the experiment by typing in the SeQaM "chat" window in your browser:
 start_module module:experiment_dispatcher
 ```
 
-![Run experiment](imgs/run-experiment.png)
+![Run experiment](https://raw.githubusercontent.com/wiki/Smart-Edge-Lab/SeQaM/release1/imgs/run-experiment.png)
 
 Now, using `/experiments` API on the **Central** component, you can see the experiment in the list of conducted experiments:
 
-![Get experiments](imgs/get-experiments.png)
+![Get experiments](https://raw.githubusercontent.com/wiki/Smart-Edge-Lab/SeQaM/release1/imgs/get-experiments.png)
 
 Using `/experiments/{exp_name}/apps/{app_name}` API we can get detailed information about spans that happened during every step of the experiment:
 
-![Experiment details](imgs/experiment-details.png)
+![Experiment details](https://raw.githubusercontent.com/wiki/Smart-Edge-Lab/SeQaM/release1/imgs/experiment-details.png)
 
 
 > 📝 ***Note:** `{exp_name}` is the name you have just changed in the `seqam-central/config/ExperimentConfig.json` file `{app_name}` is the service name of your instrumented application with OpenTelemety.
