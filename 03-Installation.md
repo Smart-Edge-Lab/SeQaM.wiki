@@ -58,9 +58,9 @@ Navigate to some directory where you have writing access and would like to store
 Clone the Repository and navigate to the project directory
 
 ```shell
-git clone https://git.inf.fh-dortmund.de/01/akcun002/EDP-wiki.git
+git clone https://github.com/Smart-Edge-Lab/SeQaM.git
 
-cd EDP-wiki
+cd SeQaM
 ```
 
 ### 2. Configure
