@@ -139,6 +139,3 @@ The network spy uses TCP DUMP to collect and filter data from the traffic flowin
 
 ![net_spy](https://github.com/user-attachments/assets/a06759af-9b53-4e22-84ba-c690ac81b4c3)
 
-## Installation Guide of Network Components
-
-For instructions on installing and setting up the necessary components, refer to the [Installation Guide](https://github.com/Smart-Edge-Lab/SeQaM/wiki/02%E2%80%90Installation).
