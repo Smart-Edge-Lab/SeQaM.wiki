@@ -363,8 +363,4 @@ Using `/experiments/{exp_name}/apps/{app_name}` API we can get detailed informat
 > 📝 ***Note:** `{exp_name}` is the name you have just changed in the `seqam-central/config/ExperimentConfig.json` file `{app_name}` is the service name of your instrumented application with OpenTelemety.
 ---
 
-<div align="center">
-  <a href="release1/02-Architecture" style="padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">← Architecture</a>
-  <span style="display: inline-block; width: 1px; height: 10px; background-color: #ccc; margin: 0 10px;"></span>
-  <a href="release1/04-Platform-Interaction" style="padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">Platform Interaction →</a>
-</div>
+
