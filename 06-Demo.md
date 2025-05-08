@@ -308,6 +308,3 @@ For reference, find the screenshot of the experiment running on the platform:
 
 ![Experiment running on the platform](imgs/running_experiment.png)
 
-<div align="center">
-  <a href="release1/05-Configuration-Files" style="padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">← Configuration Files</a>
-</div>
