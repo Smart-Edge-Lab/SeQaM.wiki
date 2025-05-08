@@ -54,3 +54,14 @@ See the [Contributing](https://github.com/Smart-Edge-Lab/SeQaM/blob/main/Contrib
 
 ## Acknowledgment
 This work was conducted as part of the project EMULATE, funded by the European Union and the German Federal Ministry of Economics and Climate Action under research grant 13IPC012.
+
+
+## Acknowledgment
+The EMULATE project is part of the IPCEI-CIS (standing for Important Project of Common European Interest - Next Generation Cloud Infrastructure), funded by the European Union and the German Federal Ministry of Economics and Climate Action under research grant 13IPC012.
+
+
+## Important Websites
+* [SMART EDGE LAB](https://www.fh-dortmund.de/microsite/smartedgelab/index.php)
+* [EMULATE PROJECT](https://www.fh-dortmund.de/microsite/smartedgelab/projekte/emulate.php?loc=en)
+* [8RA INITIATIVE](https://www.8ra.com/)
+* [BMWK Press Article](https://www.bmwk.de/Redaktion/EN/Artikel/Industry/ipcei-cis.html)
