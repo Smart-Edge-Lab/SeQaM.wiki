@@ -284,8 +284,3 @@ ssh src_device_type:src_device_type src_device_name:src_device_name custom_comma
 ssh src_device_type:ue src_device_name:ue001 "echo Hello World"
 ```
 
-<div align="center">
-  <a href="release1/03-Installation" style="padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">← Installation</a>
-  <span style="display: inline-block; width: 1px; height: 10px; background-color: #ccc; margin: 0 10px;"></span>
-  <a href="release1/05-Configuration-Files" style="padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">Configuration Files →</a>
-</div>
