@@ -451,9 +451,3 @@ EXPERIMENT_DISPATCHER_PORT=8004
 
 ```
 
-
-<div align="center">
-  <a href="release1/04-Platform-Interaction" style="padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">← Platform Interaction</a>
-  <span style="display: inline-block; width: 1px; height: 10px; background-color: #ccc; margin: 0 10px;"></span>
-  <a href="release1/06-Demo" style="padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">Demo Setup →</a>
-</div>
