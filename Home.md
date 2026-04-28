@@ -65,3 +65,5 @@ The EMULATE project is part of the IPCEI-CIS (standing for Important Project of 
 * [EMULATE PROJECT](https://www.fh-dortmund.de/microsite/smartedgelab/projekte/emulate.php?loc=en)
 * [8RA INITIATIVE](https://www.8ra.com/)
 * [BMWK Press Article](https://www.bmwk.de/Redaktion/EN/Artikel/Industry/ipcei-cis.html)
+
+<p align="center"><img width="356" height="201" alt="logo_ministry_small" src="https://github.com/user-attachments/assets/277aa115-cd28-45e5-89de-f28f98438af2" />
